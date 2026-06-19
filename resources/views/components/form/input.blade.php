@@ -9,6 +9,7 @@
 
 @php
     $inputPadding = $label ? 'pt-[38.5px] pb-[15.5px]' : 'py-[27px]';
+    $borderColor = $errors->has($name) ? 'border border-[#E91818]' : 'focus:border focus:border-[#499AF9]';
 @endphp
 
 <div class="w-full">
@@ -30,8 +31,8 @@
             placeholder="{{ $placeholder }}"
             value="{{ old($name) }}"
           {{ $attributes->merge([
-                'class' => 'h-[78px] w-full rounded-[14px] bg-[#F6F8FA] px-[24px] ' . $inputPadding . ' text-sm text-[#2F363D] outline-none focus:border focus:border-[#499AF9]',
-            ]) }}
+    'class' => 'h-[78px] w-full rounded-[14px] bg-[#F6F8FA] px-[24px] ' . $inputPadding . ' text-sm text-[#2F363D] outline-none ' . $borderColor,
+]) }}
         >
 
         @if ($icon)
