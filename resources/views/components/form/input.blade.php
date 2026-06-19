@@ -44,7 +44,7 @@
     </div>
 
     @error($name)
-        <p class="mt-2 text-sm text-red-500">
+        <p class="mt-2 text-sm text-[#E91818] leading-[16px]">
             {{ $message }}
         </p>
     @enderror
