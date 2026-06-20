@@ -7,9 +7,9 @@
     >
 
     <div class="w-[29rem] h-92">
-        <div class="h-3 w-full flex flex-row justify-between items-center">
+        <div class="w-full flex flex-row justify-between items-start">
             <div class="space-y-4">
-                <h1 class="leading-[16px] text-[#2F363D] text-[32px] font-bold">{{__('auth.welcome_back')}}</h1>
+                <h1 class="{{app()->getLocale() === 'ka' ? 'leading-[32px]' : 'leading-[16px]'}} text-[#2F363D] text-[32px] font-bold">{{__('auth.welcome_back')}}</h1>
                 <p class="leading-[16px] text-[#6A737D]">{{__('auth.enter_details')}}</p>
             </div>
 
