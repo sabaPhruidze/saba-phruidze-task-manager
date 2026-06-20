@@ -9,8 +9,8 @@
     <div class="w-[29rem] h-92">
         <div class="h-3 w-full flex flex-row justify-between items-center">
             <div class="space-y-4">
-                <h1 class="leading-[16px] text-[#2F363D] text-[32px] font-bold">WELCOME BACK</h1>
-                <p class="leading-[16px] text-[#6A737D]">Please enter your details</p>
+                <h1 class="leading-[16px] text-[#2F363D] text-[32px] font-bold">{{__('auth.welcome_back')}}</h1>
+                <p class="leading-[16px] text-[#6A737D]">{{__('auth.enter_details')}}</p>
             </div>
 
             <img 
@@ -24,23 +24,23 @@
             <x-form.input
                 name="email"
                 type="email"
-                placeholder="E-mail"
+                placeholder="{{ __('auth.email') }}"
             />
            <x-form.input
                 name="password"
                 type="password"
-                placeholder="Write your Password"
+                placeholder="{{ __('auth.password_placeholder') }}"
                 icon="{{ asset('images/auth/password-eye.svg') }}"
                 closed-icon="{{ asset('images/auth/password-eye-closed.svg') }}"
                 icon-alt="Password eye icon"
-                label="Password"
+                label="{{ __('auth.password') }}"
             />
             <x-form.button>
-                LOG IN
+               {{ __('auth.log_in') }}
             </x-form.button>
         </form>
       <div class="flex justify-center items-end h-full mb-15">
-        <x-language-switcher active="en"/>
+        <x-language-switcher/>
       </div>
     </div>
     </div>
