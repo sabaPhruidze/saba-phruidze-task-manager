@@ -20,6 +20,7 @@
             >
         </div>
         <form method="POST" action="{{route('login.store')}}" class="mt-[56px] space-y-[24px]">
+            @csrf
             <x-form.input
                 name="email"
                 type="email"
@@ -30,6 +31,7 @@
                 type="password"
                 placeholder="Write your Password"
                 icon="{{ asset('images/auth/password-eye.svg') }}"
+                closed-icon="{{ asset('images/auth/password-eye-closed.svg') }}"
                 icon-alt="Password eye icon"
                 label="Password"
             />
@@ -37,6 +39,7 @@
                 LOG IN
             </x-form.button>
         </form>
+      
     </div>
     </div>
 </x-layout>
