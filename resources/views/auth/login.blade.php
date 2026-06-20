@@ -39,7 +39,9 @@
                 LOG IN
             </x-form.button>
         </form>
-      
+      <div class="flex justify-center items-end h-full mb-15">
+        <x-language-switcher active="en"/>
+      </div>
     </div>
     </div>
 </x-layout>
