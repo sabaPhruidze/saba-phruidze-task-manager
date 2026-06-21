@@ -1,4 +1,4 @@
-    <aside class="h-full w-[166px] bg-[#D9D9D9] rounded-[14px] flex flex-col items-center justify-between pt-6 pb-[35px]">
+    <aside class="h-full w-[166px] bg-[#F6F8FA] rounded-[14px] flex flex-col items-center justify-between pt-6 pb-[35px]">
      <div class="flex flex-col items-center">
          <img  src="{{ asset('images/auth/login-cover.png') }}"  alt="profile image" class="w-[64px] h-[64px] rounded-full">
         <div class="mt-[110px] space-y-[27px]">
