@@ -1,0 +1,28 @@
+    <aside class="h-full w-[166px] bg-[#D9D9D9] rounded-[14px] flex flex-col items-center justify-between pt-6 pb-[35px]">
+     <div class="flex flex-col items-center">
+         <img  src="{{ asset('images/auth/login-cover.png') }}"  alt="profile image" class="w-[64px] h-[64px] rounded-full">
+        <div class="mt-[110px] space-y-[27px]">
+            <div class="flex items-center flex-row w-full h-[32px] space-x-2">
+                <img class="w-8 h-8" src="{{ asset('images/tasks/my_task.png') }}" alt="my task icon">
+                <p class="text-[#2F363D] text-[18px]">My tasks</p>
+            </div>
+            <div class="flex items-center flex-row w-full h-[32px] space-x-2">
+                <img class="w-8 h-8" src="{{ asset('images/tasks/due_task.png') }}" alt="due task icon">
+                <p class="text-[#2F363D] text-[18px]">Due tasks</p>
+            </div>
+            <div class="flex items-center flex-row w-full h-[32px] space-x-2">
+                <img class="w-8 h-8" src="{{ asset('images/tasks/profile.png') }}" alt="Profile icon">
+                <p class="text-[#2F363D] text-[18px]">Profile</p>
+            </div>
+        </div>
+       </div>
+        <form method="POST" action="{{ route('logout') }}" >
+       @csrf
+       @method('DELETE') 
+
+           <button type="submit" class="flex items-center justify-center flex-row w-full h-[32px] space-x-2"> 
+             <img class="w-8 h-8" src="{{ asset('images/tasks/logout.png') }}" alt="my task icon">
+             <p class="text-[#2F363D] text-[18px]">Log out</p>
+           </button>
+        </form>
+    </aside>
