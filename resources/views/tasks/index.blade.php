@@ -2,7 +2,7 @@
    <x-admin.layout>
     <section>
         <div class="flex items-center justify-between mt-[96px]">
-            <h1 class="mt-[30px] text-[#2F363D] font-bold text-[32px] leading-[16px]">
+            <h1 class="mt-[30px] text-[#2F363D] font-bold text-[32px] leading-[16px] h-[37px]">
                 Your Tasks
             </h1>
 
@@ -11,14 +11,15 @@
                     Delete Old Tasks
                 </button>
 
-                <a href="#" class="bg-[#499AF9] px-[24px] py-[12px] rounded-[14px] text-white font-bold">
-                    Add Task
+                <a href="#" class="bg-[#499AF9] px-[24px] py-[12px] rounded-[14px] flex flex-row gap-3">
+                   <img src="{{ asset('images/tasks/add_task.svg') }}" alt="add button" class="w-6 h-6">
+                   <p class="text-white font-bold "> Add Task</p>
                 </a>
             </div>
         </div>
 
         <div>
-            {{-- table component  --}}
+            <x-tasks.table />
         </div>
 
         <div>
