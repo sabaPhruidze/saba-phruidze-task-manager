@@ -1,3 +1,6 @@
+@props(['tasks'])
+
+
 <div class="mt-[6px] w-full">
     <table class="w-full table-fixed border-collapse">
         <thead>
@@ -19,24 +22,23 @@
                 <th class="align-middle text-[18px] leading-[16px] font-normal">Actions</th>
             </tr>
         </thead>
-
-        <tbody>
-            @for ($row = 1; $row <= 5; $row++)
+        @foreach ($tasks as $task)
+             <tbody>
                 <tr class="text-[#6A737D]">
                     <td class="truncate p-6">
-                        Call Jim and ask about the quote
+                       {{$task->name}}
                     </td>
 
                     <td class="truncate p-6">
-                        Systematic characterization and documentation
+                       {{$task->description}}
                     </td>
 
                     <td class="p-6">
-                        23/06/2013
+                        {{$task->created_at->format('d/m/Y')}}
                     </td>
 
-                    <td class="p-6 pr-4 {{ $row === 4 ? 'text-red-500' : '' }}">
-                        23/06/2013
+                    <td class="p-6 pr-4 {{ $task->due_date->isPast() ? 'text-red-500' : '' }}">
+                        {{$task->due_date->format('d/m/Y')}}
                     </td>
 
                     <td class="py-6">
@@ -47,7 +49,9 @@
                         </div>
                     </td>
                 </tr>
-            @endfor
+           
         </tbody>
+        @endforeach
+       
     </table>
 </div>

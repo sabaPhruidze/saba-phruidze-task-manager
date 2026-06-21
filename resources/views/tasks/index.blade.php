@@ -19,7 +19,7 @@
         </div>
 
         <div>
-            <x-tasks.table />
+            <x-tasks.table :tasks="$tasks"/>
         </div>
 
         <div>
