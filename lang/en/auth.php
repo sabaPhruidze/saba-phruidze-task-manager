@@ -18,5 +18,5 @@ return [
     'email' => 'E-mail',
     'password' => 'Password',
     'password_placeholder' => 'Write your Password',
-    'login_in' => 'LOG IN'
+    'log_in' => 'LOG IN'
 ];
