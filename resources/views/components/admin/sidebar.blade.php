@@ -4,15 +4,15 @@
         <div class="mt-[110px] space-y-[27px]">
             <div class="flex items-center flex-row w-full h-[32px] space-x-2">
                 <img class="w-8 h-8" src="{{ asset('images/tasks/my_task.png') }}" alt="my task icon">
-                <a class="text-[#2F363D] text-[18px]" href="{{ route('tasks.index') }}">My tasks</a>
+                <a class="text-[#2F363D] text-[18px]" href="{{ route('tasks.index') }}">{{ __('auth.my_tasks') }}</a>
             </div>
             <div class="flex items-center flex-row w-full h-[32px] space-x-2">
                 <img class="w-8 h-8" src="{{ asset('images/tasks/due_task.png') }}" alt="due task icon">
-                <a class="text-[#2F363D] text-[18px]" href="{{ route('tasks.due-tasks') }}">Due tasks</a>
+                <a class="text-[#2F363D] text-[18px]" href="{{ route('tasks.due-tasks') }}">{{__('auth.due_tasks')}}</a>
             </div>
             <div class="flex items-center flex-row w-full h-[32px] space-x-2">
                 <img class="w-8 h-8" src="{{ asset('images/tasks/profile.png') }}" alt="Profile icon">
-                <p class="text-[#2F363D] text-[18px]">Profile</p>
+                <p class="text-[#2F363D] text-[18px]">{{__('auth.profile')}}</p>
             </div>
         </div>
        </div>
@@ -22,7 +22,7 @@
 
            <button type="submit" class="flex items-center justify-center flex-row w-full h-[32px] space-x-2 cursor-pointer"> 
              <img class="w-8 h-8" src="{{ asset('images/tasks/logout.png') }}" alt="my task icon">
-             <p class="text-[#2F363D] text-[18px]">Log out</p>
+             <p class="text-[#2F363D] text-[18px]">{{__('auth.log_out')}}</p>
            </button>
         </form>
     </aside>

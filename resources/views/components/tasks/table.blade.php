@@ -18,24 +18,24 @@
     <table class="w-full table-fixed border-collapse">
         <thead>
             <tr class="h-20 border-b border-[#E5E7EB] text-left text-[14px] text-black">
-                <th class="align-middle text-[18px] leading-[16px] font-normal">Task name</th>
-                <th class="align-middle text-[18px] leading-[16px] font-normal">Description</th>
+                <th class="align-middle text-[18px] leading-[16px] font-normal">{{__('auth.tasks_name')}}</th>
+                <th class="align-middle text-[18px] leading-[16px] font-normal">{{__('auth.description')}}</th>
                 <th class="align-middle text-[18px] leading-[16px] font-normal">
                     <a 
                       class="flex gap-2.5 font-normal"
                       href="{{$createdAtHref}}"  
                     >
-                        <p>Created at</p>
+                        <p>{{__('auth.created_at')}}</p>
                         <img src="{{asset('images/tasks/asc_desc.svg')}}" alt="asc desc icon" class="w-2.5 h-5">
                     </a>
                 </th>
                 <th class="align-middle text-[18px] leading-[16px]">
                      <a class="flex gap-2.5 font-normal" href="{{$dueDateHref}}">
-                        <p>Due Date</p>
+                        <p>{{__('auth.due_date')}}</p>
                         <img src="{{asset('images/tasks/asc_desc.svg')}}" alt="asc desc icon" class="w-2.5 h-5">
                      </a>
                 </th>
-                <th class="align-middle text-[18px] leading-[16px] font-normal">Actions</th>
+                <th class="align-middle text-[18px] leading-[16px] font-normal">{{__('auth.actions')}}</th>
             </tr>
         </thead>
         
@@ -65,18 +65,18 @@
                             @method('DELETE')
 
                             <button type="submit" class="cursor-pointer underline">
-                                Delete
+                                {{__('auth.delete')}}
                             </button>
                         </form>
-                        <a href="#">Edit</a>
-                        <a href="{{route('tasks.show',$task)}}">Show</a>
+                        <a href="#">{{__('auth.edit')}}</a>
+                        <a href="{{route('tasks.show',$task)}}">{{__('auth.show')}}</a>
                     </div>
                 </td>
              </tr>
             @empty
                 <tr>
                      <td colspan="5" class="h-[280px] text-center align-middle text-[18px] text-[#6A737D]">
-                        There is no tasks added yet
+                        {{__('auth.not_tasks')}}
                     </td>
                 </tr>
             @endforelse

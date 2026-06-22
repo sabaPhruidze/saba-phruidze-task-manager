@@ -3,7 +3,7 @@
     <section>
         <div class="flex items-center justify-between mt-[96px]">
             <h1 class="mt-[30px] text-[#2F363D] font-bold text-[32px] leading-[16px] h-[37px]">
-                Your Tasks
+                {{__('auth.your_tasks')}}
             </h1>
 
             <div class="flex items-center gap-3">
@@ -12,14 +12,14 @@
                     @method('DELETE')
 
                      <button type="submit" class="border border-[#499AF9] px-[24px] py-[16px] rounded-[14px] text-[#499AF9] font-bold leading-[16px] cursor-pointer ">
-                           Delete Old Tasks
+                            {{__('auth.delete_old_tasks')}}
                     </button>
                 </form>
                
 
                 <a href="#" class="bg-[#499AF9] px-[24px] py-[12px] rounded-[14px] flex flex-row gap-3">
                    <img src="{{ asset('images/tasks/add_task.svg') }}" alt="add button" class="w-6 h-6">
-                   <p class="text-white font-bold ">Add Task</p>
+                   <p class="text-white font-bold ">{{__('auth.add_task')}}</p>
                 </a>
             </div>
         </div>
