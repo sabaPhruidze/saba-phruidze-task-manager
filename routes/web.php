@@ -16,7 +16,10 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/tasks', [TaskController::class,'index'])->name('tasks.index');
     Route::delete('/logout', [AuthController::class, 'destroy'])->name('logout');
+
+
+    Route::get('/tasks', [TaskController::class,'index'])->name('tasks.index');
     Route::get('/tasks/{task}',[TaskController::class,'show'])->name('tasks.show');
+    Route::delete('/tasks/{task}',[TaskController::class,'destroy'])->name('tasks.destroy');
 });

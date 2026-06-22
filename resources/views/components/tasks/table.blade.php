@@ -60,7 +60,14 @@
 
                 <td class="py-6">
                     <div class="flex items-center gap-6 text-[#2F363D] underline">
-                        <button type="button">Delete</button>
+                        <form method="POST" action="{{ route('tasks.destroy', $task) }}">
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="cursor-pointer">
+                                Delete
+                            </button>
+                        </form>
                         <a href="#">Edit</a>
                         <a href="{{route('tasks.show',$task)}}">Show</a>
                     </div>

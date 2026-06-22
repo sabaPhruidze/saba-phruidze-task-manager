@@ -44,4 +44,12 @@ class TaskController extends Controller
             'task' => $task
         ]);
     }
+    public function destroy(Task $task)
+    {
+        if($task->user_id !== Auth::id()) {
+            abort(404);
+        }
+        $task->delete();
+        return redirect()->route('tasks.index');
+    }
 }
