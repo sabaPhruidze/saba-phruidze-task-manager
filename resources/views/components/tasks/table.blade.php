@@ -64,7 +64,7 @@
                             @csrf
                             @method('DELETE')
 
-                            <button type="submit" class="cursor-pointer">
+                            <button type="submit" class="cursor-pointer underline">
                                 Delete
                             </button>
                         </form>

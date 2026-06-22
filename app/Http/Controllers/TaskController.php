@@ -52,4 +52,13 @@ class TaskController extends Controller
         $task->delete();
         return redirect()->route('tasks.index');
     }
+    public function destroyOldTasks()
+    {
+        Task::query()
+            ->where('user_id',Auth::id())
+            ->whereDate('due_date','<=',today())
+            ->delete();
+
+        return redirect()->route('tasks.index');
+    }
 }
