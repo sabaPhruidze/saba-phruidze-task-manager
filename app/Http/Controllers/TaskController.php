@@ -3,18 +3,34 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // when in url nothing is written default will be second value
+        $sort =$request->query('sort','created_at');
+        $direction = $request->query('direction','desc');
+        
+        //  in case of incorrect value in url be written
+        if($sort !== 'created_at' && $sort !== 'due_date') {
+            $sort = 'created_at';
+        } 
+        if($direction !=='desc' && $direction !=='asc'){
+            $direction='desc';
+        } 
+
         $tasks = Task::query()
         ->where('user_id',Auth::id())
-        ->latest()
-        ->paginate(8); //recieved and passed the concreate user's tasks from db as a variable
+        ->orderBy($sort,$direction) // this will correct list way by sort and direction
+        ->paginate(8) //recieved and passed the concreate user's tasks from db as a variable
+        ->withQueryString(); // on pagination not to lose sorting 
         return view('tasks.index',[
             'tasks' =>$tasks,
+            'sort' =>$sort,
+            'direction'=>$direction
         ]);
     }
 }

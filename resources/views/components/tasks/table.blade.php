@@ -1,5 +1,18 @@
-@props(['tasks'])
+@props(['tasks','sort','direction'])
 
+@php
+    $createdAtDirections = $sort === 'created_at' && $direction === 'asc' ? 'desc' : 'asc';
+    $dueDateDirections = $sort === 'due_date' && $direction === 'asc' ? 'desc' : 'asc';
+
+    $createdAtHref = route('tasks.index',[
+      'sort' => 'created_at',
+      'direction' => $createdAtDirections
+    ]);
+    $dueDateHref = route('tasks.index',[
+      'sort' => 'due_date',
+      'direction' => $dueDateDirections
+    ]);
+@endphp
 
 <div class="mt-[6px] w-full">
     <table class="w-full table-fixed border-collapse">
@@ -8,16 +21,19 @@
                 <th class="align-middle text-[18px] leading-[16px] font-normal">Task name</th>
                 <th class="align-middle text-[18px] leading-[16px] font-normal">Description</th>
                 <th class="align-middle text-[18px] leading-[16px] font-normal">
-                    <div class="flex gap-2.5 font-normal">
+                    <a 
+                      class="flex gap-2.5 font-normal"
+                      href="{{$createdAtHref}}"  
+                    >
                         <p>Created at</p>
                         <img src="{{asset('images/tasks/asc_desc.svg')}}" alt="asc desc icon" class="w-2.5 h-5">
-                    </div>
+                    </a>
                 </th>
                 <th class="align-middle text-[18px] leading-[16px]">
-                     <div class="flex gap-2.5 font-normal">
+                     <a class="flex gap-2.5 font-normal" href="{{$dueDateHref}}">
                         <p>Due Date</p>
                         <img src="{{asset('images/tasks/asc_desc.svg')}}" alt="asc desc icon" class="w-2.5 h-5">
-                    </div>
+                     </a>
                 </th>
                 <th class="align-middle text-[18px] leading-[16px] font-normal">Actions</th>
             </tr>
