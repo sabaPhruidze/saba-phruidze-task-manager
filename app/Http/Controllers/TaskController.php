@@ -33,4 +33,15 @@ class TaskController extends Controller
             'direction'=>$direction
         ]);
     }
+    public function show(Task $task)
+    {
+        // individual user must not see other user's tasks
+        if($task->user_id !== Auth::id()){
+            abort(404);
+        }
+     
+        return view('tasks.show',[
+            'task' => $task
+        ]);
+    }
 }

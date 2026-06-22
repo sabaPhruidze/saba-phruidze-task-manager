@@ -62,7 +62,7 @@
                     <div class="flex items-center gap-6 text-[#2F363D] underline">
                         <button type="button">Delete</button>
                         <a href="#">Edit</a>
-                        <a href="#">Show</a>
+                        <a href="{{route('tasks.show',$task)}}">Show</a>
                     </div>
                 </td>
              </tr>
