@@ -36,7 +36,7 @@ class TasksSeeder extends Seeder
              ['Add pagination', 'დაამატე პაგინაცია', 'Create task pagination component', 'შექმენი task pagination კომპონენტი', '2026-07-14'],
              ['Prepare demo', 'მოამზადე დემო', 'Prepare final project demo', 'მოამზადე საბოლოო დემო', '2026-07-16'],
          ];
-
+        // englishs and ka version
         foreach ($tasks as [$nameEng,$nameGeo,$descriptionEng,$descriptionGeo,$dueDate]) {
             Task::query()->create([
             'user_id' => $user->id,
