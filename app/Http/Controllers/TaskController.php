@@ -61,4 +61,29 @@ class TaskController extends Controller
 
         return redirect()->route('tasks.index');
     }
+    public function dueTasks(Request $request)
+    {
+         $sort =$request->query('sort','due_date');
+        $direction = $request->query('direction','desc');
+        
+        //  in case of incorrect value in url be written
+        if($sort !== 'created_at' && $sort !== 'due_date') {
+            $sort = 'due_date';
+        } 
+        if($direction !=='desc' && $direction !=='asc'){
+            $direction='desc';
+        } 
+
+        $tasks = Task::query()
+        ->where('user_id',Auth::id())
+        ->whereDate('due_date','<=',today()) // all will be due_date
+        ->orderBy($sort,$direction) 
+        ->paginate(8) 
+        ->withQueryString();
+        return view('tasks.due-tasks',[
+            'tasks' =>$tasks,
+            'sort' =>$sort,
+            'direction'=>$direction
+        ]);
+    }
 }

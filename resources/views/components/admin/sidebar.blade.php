@@ -4,11 +4,11 @@
         <div class="mt-[110px] space-y-[27px]">
             <div class="flex items-center flex-row w-full h-[32px] space-x-2">
                 <img class="w-8 h-8" src="{{ asset('images/tasks/my_task.png') }}" alt="my task icon">
-                <p class="text-[#2F363D] text-[18px]">My tasks</p>
+                <a class="text-[#2F363D] text-[18px]" href="{{ route('tasks.index') }}">My tasks</a>
             </div>
             <div class="flex items-center flex-row w-full h-[32px] space-x-2">
                 <img class="w-8 h-8" src="{{ asset('images/tasks/due_task.png') }}" alt="due task icon">
-                <p class="text-[#2F363D] text-[18px]">Due tasks</p>
+                <a class="text-[#2F363D] text-[18px]" href="{{ route('tasks.due-tasks') }}">Due tasks</a>
             </div>
             <div class="flex items-center flex-row w-full h-[32px] space-x-2">
                 <img class="w-8 h-8" src="{{ asset('images/tasks/profile.png') }}" alt="Profile icon">

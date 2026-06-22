@@ -20,7 +20,12 @@ Route::middleware('auth')->group(function () {
 
     
     Route::delete('/tasks/delete-old-tasks',[TaskController::class,'destroyOldTasks'])->name('tasks.destroy-old-tasks');
+    
     Route::get('/tasks', [TaskController::class,'index'])->name('tasks.index');
+    Route::get('/tasks/due-tasks',[TaskController::class,'dueTasks'])->name('tasks.due-tasks');
+    
     Route::get('/tasks/{task}',[TaskController::class,'show'])->name('tasks.show');
     Route::delete('/tasks/{task}',[TaskController::class,'destroy'])->name('tasks.destroy');
+
+    
 });

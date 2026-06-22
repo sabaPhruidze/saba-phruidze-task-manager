@@ -1,14 +1,14 @@
-@props(['tasks','sort','direction'])
+@props(['tasks','sort','direction','routeName' =>'tasks.index'])
 
 @php
     $createdAtDirections = $sort === 'created_at' && $direction === 'asc' ? 'desc' : 'asc';
     $dueDateDirections = $sort === 'due_date' && $direction === 'asc' ? 'desc' : 'asc';
-
-    $createdAtHref = route('tasks.index',[
+    
+    $createdAtHref = route($routeName,[
       'sort' => 'created_at',
       'direction' => $createdAtDirections
     ]);
-    $dueDateHref = route('tasks.index',[
+    $dueDateHref = route($routeName,[
       'sort' => 'due_date',
       'direction' => $dueDateDirections
     ]);
