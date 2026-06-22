@@ -38,36 +38,43 @@
                 <th class="align-middle text-[18px] leading-[16px] font-normal">Actions</th>
             </tr>
         </thead>
-        @foreach ($tasks as $task)
-             <tbody>
-                <tr class="text-[#6A737D]">
-                    <td class="truncate p-6">
-                       {{$task->name}}
-                    </td>
+        
+        <tbody>
+            @forelse ($tasks as $task)
+             <tr class="text-[#6A737D]">
+                <td class="truncate p-6">
+                    {{$task->name}}
+                </td>
 
-                    <td class="truncate p-6">
-                       {{$task->description}}
-                    </td>
+                <td class="truncate p-6">
+                    {{$task->description}}
+                </td>
 
-                    <td class="p-6">
-                        {{$task->created_at->format('d/m/Y')}}
-                    </td>
+                <td class="p-6">
+                    {{$task->created_at->format('d/m/Y')}}
+                </td>
 
-                    <td class="p-6 pr-4 {{ $task->due_date->isPast() ? 'text-red-500' : '' }}">
-                        {{$task->due_date->format('d/m/Y')}}
-                    </td>
+                <td class="p-6 pr-4 {{ $task->due_date->isPast() ? 'text-red-500' : '' }}">
+                    {{$task->due_date->format('d/m/Y')}}
+                </td>
 
-                    <td class="py-6">
-                        <div class="flex items-center gap-6 text-[#2F363D] underline">
-                            <button type="button">Delete</button>
-                            <a href="#">Edit</a>
-                            <a href="#">Show</a>
-                        </div>
+                <td class="py-6">
+                    <div class="flex items-center gap-6 text-[#2F363D] underline">
+                        <button type="button">Delete</button>
+                        <a href="#">Edit</a>
+                        <a href="#">Show</a>
+                    </div>
+                </td>
+             </tr>
+            @empty
+                <tr>
+                     <td colspan="5" class="h-[280px] text-center align-middle text-[18px] text-[#6A737D]">
+                        There is no tasks added yet
                     </td>
                 </tr>
-           
+            @endforelse
         </tbody>
-        @endforeach
+       
        
     </table>
 </div>

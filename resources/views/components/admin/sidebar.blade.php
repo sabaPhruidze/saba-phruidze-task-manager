@@ -20,7 +20,7 @@
        @csrf
        @method('DELETE') 
 
-           <button type="submit" class="flex items-center justify-center flex-row w-full h-[32px] space-x-2"> 
+           <button type="submit" class="flex items-center justify-center flex-row w-full h-[32px] space-x-2 cursor-pointer"> 
              <img class="w-8 h-8" src="{{ asset('images/tasks/logout.png') }}" alt="my task icon">
              <p class="text-[#2F363D] text-[18px]">Log out</p>
            </button>
