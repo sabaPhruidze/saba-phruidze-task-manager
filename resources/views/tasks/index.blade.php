@@ -23,7 +23,7 @@
         </div>
 
         <div>
-            {{-- Pagination component --}}
+            <x-tasks.pagination :tasks="$tasks"/>
         </div>
     </section>
 </x-admin.layout>
