@@ -121,4 +121,25 @@ class TaskController extends Controller
             'task' =>$task
         ]);
     }
+    public function update(TaskRequest $request, Task $task)
+    {
+        if($task->user_id !== Auth::id()){
+            abort(404);
+        }
+        $data = $request->validated();
+        //update current data    
+        $task->update([
+            'name' => [
+                'en' => $data['task_name_eng'],
+                'ka' => $data['task_name_geo'],
+            ],
+            'description' => [
+                'en' => $data['description_eng'],
+                'ka' => $data['description_geo'],
+            ],
+            'due_date' => $data['due_date'],
+        ]);
+
+        return redirect()->route('tasks.show', $task);
+    }
 }
