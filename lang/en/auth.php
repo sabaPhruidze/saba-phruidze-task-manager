@@ -33,6 +33,7 @@ return [
     'actions' => 'Actions',
     'delete' => 'Delete',
     'edit' => 'Edit',
+    'edit_task' => 'EDIT TASK',
     'show' => 'Show',
     'not_tasks' => 'There is no tasks added yet',
     'create_task' => 'CREATE TASK',
@@ -40,4 +41,6 @@ return [
     'task_name_geo' => 'Task name in Georgian',
     'description_eng' => 'Description in English',
     'description_geo' => 'Description in Georgian',
+    // for show (individual page)
+    'created_date' => 'Created date',
 ];
