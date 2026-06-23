@@ -6,7 +6,6 @@ use App\Http\Requests\TaskRequest;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
 
 class TaskController extends Controller
 {
@@ -114,20 +113,20 @@ class TaskController extends Controller
     }
     public function edit(Task $task)
     {
-        if($task->user_id !== Auth::id()) {
+        if ($task->user_id !== Auth::id()) {
             abort(404);
         }
-        return view('tasks.edit',[
-            'task' =>$task
+        return view('tasks.edit', [
+            'task' => $task
         ]);
     }
     public function update(TaskRequest $request, Task $task)
     {
-        if($task->user_id !== Auth::id()){
+        if ($task->user_id !== Auth::id()) {
             abort(404);
         }
         $data = $request->validated();
-        //update current data    
+        //update current data
         $task->update([
             'name' => [
                 'en' => $data['task_name_eng'],
