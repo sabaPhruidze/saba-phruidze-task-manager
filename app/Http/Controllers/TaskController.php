@@ -40,8 +40,22 @@ class TaskController extends Controller
         return view('tasks.create');
     }
     public function store(TaskRequest $request) // by this it will validate
-    {
-        return redirect()->route('tasks.create');
+    { // by relation what's written in User model tasks here are accessible
+        $data = $request->validated();
+
+        $task = Auth::user()->tasks()->create([
+            'name' => [
+                'en' => $data['task_name_eng'],
+                'ka' => $data['task_name_geo'],
+            ],
+            'description' => [
+                'en' => $data['description_eng'],
+                'ka' => $data['description_geo'],
+            ],
+            'due_date' => $data['due_date'],
+        ]);
+
+        return redirect()->route('tasks.show', $task);
     }
 
     public function show(Task $task)

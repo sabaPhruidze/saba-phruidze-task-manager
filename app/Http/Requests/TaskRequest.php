@@ -27,7 +27,7 @@ class TaskRequest extends FormRequest
             'task_name_geo' => [ 'string', 'required', 'min:3', 'regex:/^[ა-ჰ\s]+$/u'],
             'description_eng' => ['required', 'string', 'min:3', 'regex:/^[A-Za-z\s]+$/u'],
             'description_geo' => ['required', 'string', 'min:3', 'regex:/^[ა-ჰ\s]+$/u'],
-            'due_date' => ['required'],
+            'due_date' => ['required','date'],
         ];
     }
 }
