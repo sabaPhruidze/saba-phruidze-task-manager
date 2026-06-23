@@ -9,7 +9,13 @@
                     <img src="{{ asset('images/tasks/back.svg') }}" alt="back icon" class="h-6 w-6">
                         {{ __('auth.back') }}
                 </a>
-                <h1 class="text-center mt-[31px] text-[32px] font-bold leading-[16px] text-[#2F363D] h-[37px] w-[346px] text-center ml-[150px] mb-[16px]">
+               <h1
+                 @class([
+                        'mt-[31px] w-[346px] ml-[150px] mb-[16px] text-center text-[32px] font-bold text-[#2F363D]',
+                        'h-[37px] leading-[16px]' => app()->getLocale() === 'en',
+                        'h-[74px] leading-[38px]' => app()->getLocale() === 'ka',
+                 ])
+                >
                     {{ __('auth.edit_task') }}
                 </h1>
 
