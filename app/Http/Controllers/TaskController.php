@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\TaskRequest;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -33,6 +34,16 @@ class TaskController extends Controller
             'direction' => $direction
         ]);
     }
+
+    public function create()
+    {
+        return view('tasks.create');
+    }
+    public function store(TaskRequest $request) // by this it will validate
+    {
+        return redirect()->route('tasks.create');
+    }
+
     public function show(Task $task)
     {
         // individual user must not see other user's tasks
