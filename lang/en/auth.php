@@ -53,4 +53,6 @@ return [
     'upload_profile' => 'Upload Profile Photo',
     'upload_cover' => 'Upload Cover Photo',
     'change' => 'Save Changes',
+    'change_password' => 'Change Password',
+    'change_photos' => 'Change Photos',
 ];

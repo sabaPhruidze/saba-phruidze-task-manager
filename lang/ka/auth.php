@@ -36,7 +36,9 @@ return [
     'current_password' => 'არსებული პაროლი',
     'new_password' => 'ახალი პაროლი',
     'retype_new_password' => 'გაიმეორე ახალი პაროლი',
-    'upload_profile' => 'ატვირთეთ პროფილის ფოტო',
+    'upload_profile' => 'ატვირთეთ ფოტო',
     'upload_cover' => 'ატვირთეთ cover ფოტო',
     'change' => 'ცვლილებების შენახვა',
+    'change_password' => 'პაროლის შეცვლა',
+    'change_photos' => 'ფოტოების შეცვლა',
 ];

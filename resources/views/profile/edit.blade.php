@@ -20,7 +20,7 @@
          disabled
          class="mb-[4rem]"
         />
-        <h2 class="leading-[1rem] text-center text-[#2F363D]">Change password</h2>
+        <h2 class="leading-[1rem] text-center text-[#2F363D]">{{__('auth.change_password')}}</h2>
        <div class="space-y-6 mt-[29px] mb-[84px]">
             <x-form.input
             label="{{__('auth.current_password')}}"
@@ -38,7 +38,7 @@
             type="password"
             />
        </div>
-       <h2 class="text-[#2F363D] leading-[1rem] text-center">CHANGE PHOTOS</h2>
+       <h2 class="text-[#2F363D] leading-[1rem] text-center">{{ __('auth.change_photos') }}</h2>
        </div>
       <div class="mt-[37px] space-y-[28px] mb-[78px]">
         <x-form.file
