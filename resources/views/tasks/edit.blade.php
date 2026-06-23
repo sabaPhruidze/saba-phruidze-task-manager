@@ -1,18 +1,20 @@
 <x-layout>
     <x-admin.layout>
-        <section class="flex justify-center pt-[91px]">
-            <div class="w-[462px]">
-                 <a
+        <section class="flex flex-col justify-center items-center pt-[63px]">
+            <div class="flex w-full pl-[173px] space-x-2">
+                <a
                     href="{{ route('tasks.show', $task) }}"
-                    class="mb-[32px] flex items-center gap-2 text-[14px] font-bold text-[#2F363D]"
-                >
-                <img src="{{ asset('images/tasks/back.svg') }}" alt="back icon" class="h-4 w-4">
-                    {{ __('auth.back') }}
+                    class="flex items-center gap-2 h-[24px]"
+                   >
+                    <img src="{{ asset('images/tasks/back.svg') }}" alt="back icon" class="h-6 w-6">
+                        {{ __('auth.back') }}
                 </a>
-                <h1 class="mb-[32px] text-center text-[32px] font-bold leading-[16px] text-[#2F363D] h-[37px]">
+                <h1 class="text-center mt-[31px] text-[32px] font-bold leading-[16px] text-[#2F363D] h-[37px] w-[346px] text-center ml-[150px] mb-[16px]">
                     {{ __('auth.edit_task') }}
                 </h1>
 
+            </div>
+            <div class="w-[462px]">
                 <form method="POST" action="{{ route('tasks.update',$task) }}" class="space-y-[24px]">
                     @csrf
                     @method('PUT')
