@@ -18,7 +18,7 @@
             </div>
             <div class="flex items-center flex-row w-full h-[32px] space-x-2">
                 <img class="w-8 h-8" src="{{ asset('images/tasks/profile.png') }}" alt="Profile icon">
-                <p class="text-[#2F363D] text-[18px]">{{__('auth.profile')}}</p>
+                <a class="text-[#2F363D] text-[18px]" href="{{route('profile.edit')}}">{{__('auth.profile')}}</a>
             </div>
         </div>
        </div>

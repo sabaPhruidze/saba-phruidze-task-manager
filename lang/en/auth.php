@@ -46,4 +46,11 @@ return [
     // edit
     'back' => 'BACK',
     'edit_changes' => 'EDIT CHANGES',
+    // profile
+    'current_password' => 'Current Password',
+    'new_password' => 'New Password',
+    'retype_new_password' => 'Retype New Password',
+    'upload_profile' => 'Upload Profile Photo',
+    'upload_cover' => 'Upload Cover Photo',
+    'change' => 'Save Changes',
 ];

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,5 +32,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/tasks/{task}', [TaskController::class,'show'])->name('tasks.show');
     Route::delete('/tasks/{task}', [TaskController::class,'destroy'])->name('tasks.destroy');
+
+    Route::get('/profile', [ProfileController::class,'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class,'update'])->name('profile.update');
 
 });
