@@ -6,6 +6,7 @@ use App\Http\Requests\TaskRequest;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class TaskController extends Controller
 {
@@ -109,6 +110,15 @@ class TaskController extends Controller
             'tasks' => $tasks,
             'sort' => $sort,
             'direction' => $direction
+        ]);
+    }
+    public function edit(Task $task)
+    {
+        if($task->user_id !== Auth::id()) {
+            abort(404);
+        }
+        return view('tasks.edit',[
+            'task' =>$task
         ]);
     }
 }

@@ -43,4 +43,7 @@ return [
     'description_geo' => 'Description in Georgian',
     // for show (individual page)
     'created_date' => 'Created date',
+    // edit
+    'back' => 'BACK',
+    'edit_changes' => 'EDIT CHANGES',
 ];

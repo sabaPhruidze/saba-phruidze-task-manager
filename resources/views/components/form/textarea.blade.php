@@ -1,6 +1,7 @@
 @props([
     'name',
     'placeholder' => '',
+    'value' => '',
 ])
 
 @php
@@ -18,7 +19,7 @@
              {{ $attributes->merge([
                 'class' => 'h-[160px] w-full resize-none rounded-[14px] bg-[#F6F8FA] px-[24px] py-[27px] text-[16px] leading-[16px] text-[#2F363D] outline-none ' . $borderColor,
             ]) }}
-        >{{ old($name) }}</textarea>
+        >{{ old($name,$value) }}</textarea>
     </div>
 
     @error($name)

@@ -6,6 +6,7 @@
  'icon' => null,
  'iconAlt' => '',
  'closedIcon' => null,
+ 'value' => '',
 ])
 
 @php
@@ -40,7 +41,7 @@
               x-bind:type="showPassword ? 'text' : 'password'"
              @endif
             placeholder="{{ $placeholder }}"
-            value="{{ old($name) }}"
+            value="{{ old($name,$value) }}"
           {{ $attributes->merge([
     'class' => 'h-[78px] w-full rounded-[14px] bg-[#F6F8FA] px-[24px] ' . $inputPadding . ' text-sm text-[#2F363D] outline-none ' . $borderColor,
 ]) }}

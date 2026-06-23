@@ -30,4 +30,6 @@ return [
     'description_eng' => 'აღწერა ინგლისურად',
     'description_geo' => 'აღწერა ქართულად',
     'created_date' => 'შექმნის თარიღი',
+    'back' => 'უკან',
+    'edit_changes' => 'ცვლილებების შენახვა',
 ];
