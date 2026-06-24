@@ -24,7 +24,7 @@ class CreateUserCommand extends Command
             }
             return self::FAILURE;
         }
-        $validated = $validator->validate();
+        $validated = $validator->validated();
 
         // validation success case
         User::query()->create([
