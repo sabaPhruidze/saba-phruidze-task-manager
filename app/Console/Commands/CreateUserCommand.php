@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use App\Models\User;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 class CreateUserCommand extends Command
@@ -32,7 +31,7 @@ class CreateUserCommand extends Command
             // for example saba@gmail.com => saba (before @)
             'name' => explode('@', $validated['email'])[0],
             'email' => $validated['email'],
-            'password' => Hash::make($validated['password']),
+            'password' => $validated['password'],
         ]);
         $this->info('User created successfully');
         return self::SUCCESS;
