@@ -20,8 +20,10 @@ class ProfileController extends Controller
         $data = $request->validated();
         // loggined person
         $user = $request->user();
-        // password change
-        $user->password = Hash::make($data['new_password']);
+        // password change only when new_pasword is filled
+        if ($request->filled('new_password')) {
+            $user->password = Hash::make($data['new_password']);
+        }
 
         // profile upload saved in storage and path is saved in database
         if ($request->hasFile('upload_profile')) {
