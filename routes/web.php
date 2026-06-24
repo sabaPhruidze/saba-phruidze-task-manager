@@ -11,13 +11,13 @@ Route::get('/language/{locale}', [LanguageController::class, 'update'])
     ->name('language.update');
 
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class,'create'])->name('login');
+    Route::view('/login','auth.login')->name('login');
     Route::post('/login', [AuthController::class, 'store'])->name('login.store');
 });
 
 Route::middleware('auth')->group(function () {
     Route::delete('/logout', [AuthController::class, 'destroy'])->name('logout');
-
+    
     Route::delete('/tasks/delete-old-tasks', [TaskController::class,'destroyOldTasks'])->name('tasks.destroy-old-tasks');
 
     Route::get('/tasks', [TaskController::class,'index'])->name('tasks.index');
