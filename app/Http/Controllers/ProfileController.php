@@ -18,10 +18,21 @@ class ProfileController extends Controller
     public function update(ProfileRequest $request)
     {
         $data = $request->validated();
-        // will return new password
-        $request->user()->update([
-            'password' => Hash::make($data['new_password']),
-        ]);
+        // loggined person
+        $user = $request->user();
+        // password change
+        $user->password = Hash::make($data['new_password']);
+
+        // profile upload saved in storage and path is saved in database
+        if ($request->hasFile('upload_profile')) {
+            $user->profile_photo = $request->file('upload_profile')->store('profile-photos', 'public');
+        }
+
+        if ($request->hasFile('upload_cover')) {
+            $user->cover_photo = $request->file('upload_cover')->store('cover-photos', 'public');
+        }
+        // storage/app/public/profile-photos
+        $user->save();
         return redirect()->route('profile.edit'); //for this time
     }
 }

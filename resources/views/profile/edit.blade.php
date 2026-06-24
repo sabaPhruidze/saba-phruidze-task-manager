@@ -41,17 +41,18 @@
        <h2 class="text-[#2F363D] leading-[1rem] text-center">{{ __('auth.change_photos') }}</h2>
        </div>
       <div class="mt-[37px] space-y-[28px] mb-[78px]">
+        <!-- if photo is added than it will be displayed ,else default photo will be displayed -->
         <x-form.file
             name="upload_profile"
             label="{{ __('auth.upload_profile') }}"
-            image="{{ asset('images/profile/profile_upload.png') }}"
+            image="{{ $user->profile_photo ? asset('storage/' . $user->profile_photo) : asset('images/profile/profile_upload.png') }}"
             deleteLabel="{{ __('auth.delete') }}"
         />
 
         <x-form.file
             name="upload_cover"
             label="{{ __('auth.upload_cover') }}"
-            image="{{ asset('images/profile/cover_upload.png') }}"
+            image="{{ $user->cover_photo ? asset('storage/' . $user->cover_photo) : asset('images/profile/cover_upload.png') }}"
             deleteLabel="{{ __('auth.delete') }}"
         />
        </div>
