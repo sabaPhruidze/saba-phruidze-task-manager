@@ -17,7 +17,7 @@ class AuthController extends Controller
         if (! Auth::attempt($attributes)) {
             return back()
                 ->withErrors(['email' => 'We were unable to authenticate you with the provided credentials'])
-                ->onlyInput('email');// password must not return in login form
+                ->onlyInput('email');
         }
         $request->session()->regenerate();
 

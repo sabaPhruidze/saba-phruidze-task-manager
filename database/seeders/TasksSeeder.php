@@ -18,7 +18,7 @@ class TasksSeeder extends Seeder
             ['email' => 'demo@example.com'],
             ['name' => 'Demo user', 'password' => Hash::make('password')]
         );
-        Task::query()->where('user_id', $user->id)->delete();// it will not be increated anymore it will just change 15 user
+        Task::query()->where('user_id', $user->id)->delete();
         $tasks = [
              [
                  'Plan a weekend hiking trip with friends',
@@ -126,7 +126,6 @@ class TasksSeeder extends Seeder
                  '2026-07-14',
              ],
          ];
-        // englishs and ka version
         foreach ($tasks as [$nameEng,$nameGeo,$descriptionEng,$descriptionGeo,$dueDate]) {
             Task::query()->create([
             'user_id' => $user->id,

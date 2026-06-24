@@ -18,7 +18,6 @@ class Task extends Model
     protected $guarded = [
      'id',
     ];
-    // all input is fill able except id
     protected function casts(): array
     {
         return [

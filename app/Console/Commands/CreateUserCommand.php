@@ -17,7 +17,6 @@ class CreateUserCommand extends Command
             'password' => ['string','required','min:4']
         ]);
 
-        // validation fail case
         if ($validator->fails()) {
             foreach ($validator->errors()->all() as $error) {
                 $this->error($error);
@@ -26,9 +25,7 @@ class CreateUserCommand extends Command
         }
         $validated = $validator->validated();
 
-        // validation success case
         User::query()->create([
-            // for example saba@gmail.com => saba (before @)
             'name' => explode('@', $validated['email'])[0],
             'email' => $validated['email'],
             'password' => $validated['password'],

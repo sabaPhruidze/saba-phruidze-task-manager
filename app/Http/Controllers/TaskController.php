@@ -11,11 +11,9 @@ class TaskController extends Controller
 {
     public function index(Request $request)
     {
-        // when in url nothing is written default will be second value
         $sort = $request->query('sort', 'created_at');
         $direction = $request->query('direction', 'desc');
 
-        //  in case of incorrect value in url be written
         if ($sort !== 'created_at' && $sort !== 'due_date') {
             $sort = 'created_at';
         }
@@ -25,9 +23,9 @@ class TaskController extends Controller
 
         $tasks = Task::query()
         ->where('user_id', Auth::id())
-        ->orderBy($sort, $direction) // this will correct list way by sort and direction
-        ->paginate(8) //recieved and passed the concreate user's tasks from db as a variable
-        ->withQueryString(); // on pagination not to lose sorting
+        ->orderBy($sort, $direction) 
+        ->paginate(8) 
+        ->withQueryString(); 
         return view('tasks.index', [
             'tasks' => $tasks,
             'sort' => $sort,
@@ -39,8 +37,8 @@ class TaskController extends Controller
     {
         return view('tasks.create');
     }
-    public function store(TaskRequest $request) // by this it will validate
-    { // by relation what's written in User model tasks here are accessible
+    public function store(TaskRequest $request) 
+    {
         $data = $request->validated();
 
         $task = Auth::user()->tasks()->create([
@@ -60,7 +58,6 @@ class TaskController extends Controller
 
     public function show(Task $task)
     {
-        // individual user must not see other user's tasks
         if ($task->user_id !== Auth::id()) {
             abort(404);
         }
@@ -91,7 +88,6 @@ class TaskController extends Controller
         $sort = $request->query('sort', 'due_date');
         $direction = $request->query('direction', 'desc');
 
-        //  in case of incorrect value in url be written
         if ($sort !== 'created_at' && $sort !== 'due_date') {
             $sort = 'due_date';
         }
@@ -101,7 +97,7 @@ class TaskController extends Controller
 
         $tasks = Task::query()
         ->where('user_id', Auth::id())
-        ->whereDate('due_date', '<=', today()) // all will be due_date
+        ->whereDate('due_date', '<=', today()) 
         ->orderBy($sort, $direction)
         ->paginate(8)
         ->withQueryString();
