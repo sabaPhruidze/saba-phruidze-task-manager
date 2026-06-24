@@ -10,7 +10,7 @@ class CreateUserCommand extends Command
 {
     protected $signature = 'user:create {email} {password}';
     protected $description = 'create user for authentification';
-    public function handle()
+    public function handle():int
     {
         $validator = Validator::make($this->arguments(), [
             'email' => ['required','email','unique:users,email'],
