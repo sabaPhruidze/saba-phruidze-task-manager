@@ -24,11 +24,12 @@ class ProfileRequest extends FormRequest
     {
         return [
             // if password has to change than new and retype new password is necessary
-            'current_password' => ['required_with:new_password, retype_new_password','current_password','nullable'],
+            'current_password' => ['required_with:new_password,retype_new_password','current_password','nullable'],
             'new_password' => ['required_with:current_password,retype_new_password','min:4','nullable'],
             'retype_new_password' => ['required_with:current_password,new_password','same:new_password','nullable'],
             'upload_profile' => ['nullable','image'],
             'upload_cover' => ['nullable','image'],
+            'delete_image' => ['nullable','in:profile,cover']
         ];
     }
 }

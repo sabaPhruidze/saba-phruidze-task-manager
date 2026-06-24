@@ -47,6 +47,7 @@
             label="{{ __('auth.upload_profile') }}"
             image="{{ $user->profile_photo ? asset('storage/' . $user->profile_photo) : asset('images/profile/profile_upload.png') }}"
             deleteLabel="{{ __('auth.delete') }}"
+            deleteImg="profile"
         />
 
         <x-form.file
@@ -54,6 +55,7 @@
             label="{{ __('auth.upload_cover') }}"
             image="{{ $user->cover_photo ? asset('storage/' . $user->cover_photo) : asset('images/profile/cover_upload.png') }}"
             deleteLabel="{{ __('auth.delete') }}"
+            deleteImg="cover"
         />
        </div>
         <div class="w-[28.875rem]">

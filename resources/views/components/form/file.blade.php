@@ -3,6 +3,7 @@
     'label',
     'image',
     'deleteLabel' => 'Delete',
+    'deleteImg',
 ])
 
 <div class="w-full">
@@ -26,8 +27,10 @@
             <p class="uppercase">{{ $label }}</p>
         </label>
         <button
-            type="button"
-            class="h-15 w-38.75 font-bold text-[#586069] uppercase"
+            type="submit"
+            class="h-15 w-38.75 font-bold text-[#586069] uppercase cursor-pointer"
+            name="delete_image"
+            value="{{ $deleteImg }}"
         >
             {{ $deleteLabel }}
         </button>
