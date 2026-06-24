@@ -1,12 +1,12 @@
 <x-layout>
     <x-admin.layout>
-        <section class="flex justify-center pt-[91px]">
-            <div class="w-[462px]">
-                <h1 class="mb-[32px] text-center text-[32px] font-bold leading-[16px] text-[#2F363D] h-[37px]">
+        <section class="flex justify-center pt-22.75">
+            <div class="w-[28.875rem]">
+                <h1 class="mb-[2rem] text-center text-[2rem] font-bold leading-[1rem] text-[#2F363D] h-9.25">
                     {{ __('auth.create_task') }}
                 </h1>
 
-                <form method="POST" action="{{ route('tasks.store') }}" class="space-y-[24px]">
+                <form method="POST" action="{{ route('tasks.store') }}" class="space-y-6">
                     @csrf
 
                     <x-form.input

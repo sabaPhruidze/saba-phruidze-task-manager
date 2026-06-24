@@ -1,8 +1,8 @@
 
 <x-layout>
    <x-admin.layout>
-    <section class="w-[580px] ml-90">
-        <h1 class="text-[#2F363D] text-[2rem] font-bold leading-[16px] mt-[56px] mb-[3rem] text-center w-[462px] uppercase">{{__('auth.profile')}}</h1>
+    <section class="w-[36.25rem] ml-90">
+        <h1 class="text-[#2F363D] text-[2rem] font-bold leading-[1rem] mt-14 mb-[3rem] text-center w-[28.875rem] uppercase">{{__('auth.profile')}}</h1>
         <form 
          action="{{route('profile.update')}}"
          method="POST"
@@ -11,7 +11,7 @@
         @csrf
         @method('PUT')
 
-       <div class="w-[462px]">
+       <div class="w-[28.875rem]">
          <x-form.input
          label="{{__('auth.email')}}"
          name="email"
@@ -21,7 +21,7 @@
          class="mb-[4rem]"
         />
         <h2 class="leading-[1rem] text-center text-[#2F363D]">{{__('auth.change_password')}}</h2>
-       <div class="space-y-6 mt-[29px] mb-[84px]">
+       <div class="space-y-6 mt-7.25 mb-21">
             <x-form.input
             label="{{__('auth.current_password')}}"
             name="current_password"
@@ -40,7 +40,7 @@
        </div>
        <h2 class="text-[#2F363D] leading-[1rem] text-center">{{ __('auth.change_photos') }}</h2>
        </div>
-      <div class="mt-[37px] space-y-[28px] mb-[78px]">
+      <div class="mt-9.25 space-y-7 mb-19.5">
         <!-- if photo is added than it will be displayed ,else default photo will be displayed -->
         <x-form.file
             name="upload_profile"
@@ -56,7 +56,7 @@
             deleteLabel="{{ __('auth.delete') }}"
         />
        </div>
-        <div class="w-[462px]">
+        <div class="w-[28.875rem]">
             <x-form.button>
             {{__('auth.change')}}
         </x-form.button>

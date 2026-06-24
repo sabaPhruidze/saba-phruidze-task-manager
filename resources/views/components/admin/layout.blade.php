@@ -1,7 +1,7 @@
 
-    <div class="w-[1440px] h-[1024px] flex flex-row bg-[#FFFFFF] relative z-0">
+    <div class="w-[90rem] h-[64rem] flex flex-row bg-[#FFFFFF] relative z-0">
         <x-admin.sidebar/>
-         <main class="ml-9 w-[1154px] h-[633px]">
+         <main class="ml-9 w-[72.125rem] h-[39.5625rem]">
             {{$slot}}
          </main>
          <div class="absolute z-1 bottom-10 right-10">

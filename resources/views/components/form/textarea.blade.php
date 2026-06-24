@@ -17,13 +17,13 @@
             name="{{ $name }}"
             placeholder="{{ $placeholder }}"
              {{ $attributes->merge([
-                'class' => 'h-[160px] w-full resize-none rounded-[14px] bg-[#F6F8FA] px-[24px] py-[27px] text-[16px] leading-[16px] text-[#2F363D] outline-none ' . $borderColor,
+                'class' => 'h-40 w-full resize-none rounded-lg bg-[#F6F8FA] px-6 py-6.75 text-[1rem] leading-[1rem] text-[#2F363D] outline-none ' . $borderColor,
             ]) }}
         >{{ old($name,$value) }}</textarea>
     </div>
 
     @error($name)
-        <p class="mt-2 text-sm leading-[16px] text-[#E91818]">
+        <p class="mt-2 text-sm leading-[1rem] text-[#E91818]">
             {{ $message }}
         </p>
     @enderror
