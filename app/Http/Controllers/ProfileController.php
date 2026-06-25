@@ -3,23 +3,25 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    public function edit(Request $request)
+    public function edit(Request $request):View
     {
         return view('profile.edit', [
             'user' => $request->user(), // passes login user ;
         ]);
     }
-    public function update(ProfileRequest $request)
+    public function update(ProfileRequest $request):RedirectResponse
     {
         $data = $request->validated();
         $user = $request->user();
-         
+
         if($request->input('delete_image') === 'profile') {
             if($user->profile_photo) {
                 Storage::disk('public')->delete($user->profile_photo);
@@ -54,6 +56,6 @@ class ProfileController extends Controller
             $user->cover_photo = $request->file('upload_cover')->store('cover-photos', 'public');
         }
         $user->save();
-        return redirect()->route('profile.edit'); 
+        return redirect()->route('profile.edit');
     }
 }
