@@ -40,8 +40,7 @@ class TaskController extends Controller
     public function store(TaskRequest $request): RedirectResponse
     {
         $data = $request->validated();
-
-        $task = Auth::user()->tasks()->create([
+        $task = $request->user()->tasks()->create([
             'name' => [
                 'en' => $data['task_name_eng'],
                 'ka' => $data['task_name_geo'],
@@ -73,9 +72,9 @@ class TaskController extends Controller
         return redirect()->route('tasks.index');
     }
 
-    public function destroyOldTasks(): RedirectResponse
+    public function destroyOldTasks(Request $request): RedirectResponse
     {
-        Task::query()
+        $request->user()->tasks()
             ->where('user_id', Auth::id())
             ->whereDate('due_date', '<=', today())
             ->delete();
@@ -88,12 +87,16 @@ class TaskController extends Controller
         $sort = $request->query('sort', 'due_date');
         $direction = $request->query('direction', 'desc');
 
-        if ($sort !== 'created_at' && $sort !== 'due_date') {
-            $sort = 'due_date';
-        }
-        if ($direction !== 'desc' && $direction !== 'asc') {
-            $direction = 'desc';
-        }
+        $sort =match($request->query('sort')){
+            'created_at' =>$request->query('sort'),
+            'due_date' => $request->query('sort'),
+            default =>'desc',
+        };
+        $direction=match($request->query('direction')){
+            'asc' => $request->query('direction'),
+            'desc' =>$request->query('direction'),
+            default =>'desc',
+        };
 
         $tasks = $request->user()
             ->tasks()
