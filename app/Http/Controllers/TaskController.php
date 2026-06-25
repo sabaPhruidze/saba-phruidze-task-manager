@@ -22,14 +22,15 @@ class TaskController extends Controller
         }
 
         $tasks = Task::query()
-        ->where('user_id', Auth::id())
-        ->orderBy($sort, $direction) 
-        ->paginate(8) 
-        ->withQueryString(); 
+            ->where('user_id', Auth::id())
+            ->orderBy($sort, $direction)
+            ->paginate(8)
+            ->withQueryString();
+
         return view('tasks.index', [
             'tasks' => $tasks,
             'sort' => $sort,
-            'direction' => $direction
+            'direction' => $direction,
         ]);
     }
 
@@ -37,7 +38,8 @@ class TaskController extends Controller
     {
         return view('tasks.create');
     }
-    public function store(TaskRequest $request) 
+
+    public function store(TaskRequest $request)
     {
         $data = $request->validated();
 
@@ -63,17 +65,20 @@ class TaskController extends Controller
         }
 
         return view('tasks.show', [
-            'task' => $task
+            'task' => $task,
         ]);
     }
+
     public function destroy(Task $task)
     {
         if ($task->user_id !== Auth::id()) {
             abort(404);
         }
         $task->delete();
+
         return redirect()->route('tasks.index');
     }
+
     public function destroyOldTasks()
     {
         Task::query()
@@ -83,6 +88,7 @@ class TaskController extends Controller
 
         return redirect()->route('tasks.index');
     }
+
     public function dueTasks(Request $request)
     {
         $sort = $request->query('sort', 'due_date');
@@ -96,33 +102,37 @@ class TaskController extends Controller
         }
 
         $tasks = Task::query()
-        ->where('user_id', Auth::id())
-        ->whereDate('due_date', '<=', today()) 
-        ->orderBy($sort, $direction)
-        ->paginate(8)
-        ->withQueryString();
+            ->where('user_id', Auth::id())
+            ->whereDate('due_date', '<=', today())
+            ->orderBy($sort, $direction)
+            ->paginate(8)
+            ->withQueryString();
+
         return view('tasks.due-tasks', [
             'tasks' => $tasks,
             'sort' => $sort,
-            'direction' => $direction
+            'direction' => $direction,
         ]);
     }
+
     public function edit(Task $task)
     {
         if ($task->user_id !== Auth::id()) {
             abort(404);
         }
+
         return view('tasks.edit', [
-            'task' => $task
+            'task' => $task,
         ]);
     }
+
     public function update(TaskRequest $request, Task $task)
     {
         if ($task->user_id !== Auth::id()) {
             abort(404);
         }
         $data = $request->validated();
-        //update current data
+        // update current data
         $task->update([
             'name' => [
                 'en' => $data['task_name_eng'],

@@ -16,6 +16,7 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory;
+
     use Notifiable;
 
     /**
@@ -30,6 +31,7 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class);

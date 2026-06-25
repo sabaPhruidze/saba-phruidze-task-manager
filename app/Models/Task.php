@@ -12,12 +12,15 @@ class Task extends Model
     use HasTranslations;
 
     public array $translatable = [
-     'name',
-     'description',
-    ]; //translatable
-    protected $guarded = [
-     'id',
+        'name',
+        'description',
     ];
+
+    // translatable
+    protected $guarded = [
+        'id',
+    ];
+
     protected function casts(): array
     {
         return [
