@@ -24,8 +24,7 @@ class TaskController extends Controller
             $direction = 'desc';
         }
 
-        $tasks = Task::query()
-            ->where('user_id', Auth::id())
+        $tasks = $request->user()->tasks()
             ->orderBy($sort, $direction)
             ->paginate(8)
             ->withQueryString();
@@ -96,8 +95,8 @@ class TaskController extends Controller
             $direction = 'desc';
         }
 
-        $tasks = Task::query()
-            ->where('user_id', Auth::id())
+        $tasks = $request->user()
+            ->tasks()
             ->whereDate('due_date', '<=', today())
             ->orderBy($sort, $direction)
             ->paginate(8)
