@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 
@@ -26,7 +27,7 @@ class CreateUserCommand extends Command
         $validated = $validator->validated();
 
         User::query()->create([
-            'name' => explode('@', $validated['email'])[0],
+            'name' => Str::before($validated['email'],'@'),
             'email' => $validated['email'],
             'password' => $validated['password'],
         ]);
