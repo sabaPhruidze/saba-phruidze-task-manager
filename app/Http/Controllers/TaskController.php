@@ -37,10 +37,6 @@ class TaskController extends Controller
         ]);
     }
 
-    public function create(): View
-    {
-        return view('tasks.create');
-    }
 
     public function store(TaskRequest $request): RedirectResponse
     {

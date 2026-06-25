@@ -9,32 +9,16 @@
                 <form method="POST" action="{{ route('tasks.store') }}" class="space-y-[24px]">
                     @csrf
 
-                    <x-form.input
-                        name="task_name_eng"
-                        placeholder="{{ __('auth.task_name_eng') }}"
-                    />
+                    <x-form.input name="task_name_eng" placeholder="{{ __('auth.task_name_eng') }}" />
 
-                    <x-form.input
-                        name="task_name_geo"
-                        placeholder="{{ __('auth.task_name_geo') }}"
-                    />
+                    <x-form.input name="task_name_geo" placeholder="{{ __('auth.task_name_geo') }}" />
 
-                    <x-form.textArea
-                        name="description_eng"
-                        placeholder="{{ __('auth.description_eng') }}"
-                    />
+                    <x-form.textarea name="description_eng" placeholder="{{ __('auth.description_eng') }}" />
 
-                    <x-form.textArea
-                        name="description_geo"
-                        placeholder="{{ __('auth.description_geo') }}"
-                    />
+                    <x-form.textarea name="description_geo" placeholder="{{ __('auth.description_geo') }}" />
 
-                    <x-form.input
-                        name="due_date"
-                        type="date"
-                        placeholder="{{ __('auth.due_date') }}"
-                        label="{{ __('auth.due_date') }}"
-                    />
+                    <x-form.input name="due_date" type="date" placeholder="{{ __('auth.due_date') }}"
+                        label="{{ __('auth.due_date') }}" />
 
                     <x-form.button>
                         {{ __('auth.create_task') }}
