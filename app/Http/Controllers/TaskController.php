@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\TaskRequest;
 use App\Models\Task;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class TaskController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $sort = $request->query('sort', 'created_at');
         $direction = $request->query('direction', 'desc');
@@ -34,12 +37,12 @@ class TaskController extends Controller
         ]);
     }
 
-    public function create()
+    public function create(): View
     {
         return view('tasks.create');
     }
 
-    public function store(TaskRequest $request)
+    public function store(TaskRequest $request): RedirectResponse
     {
         $data = $request->validated();
 
@@ -58,28 +61,24 @@ class TaskController extends Controller
         return redirect()->route('tasks.show', $task);
     }
 
-    public function show(Task $task)
+    public function show(Task $task): View
     {
-        if ($task->user_id !== Auth::id()) {
-            abort(404);
-        }
+        Gate::authorize('user-can-control-task', $task);
 
         return view('tasks.show', [
             'task' => $task,
         ]);
     }
 
-    public function destroy(Task $task)
+    public function destroy(Task $task): RedirectResponse
     {
-        if ($task->user_id !== Auth::id()) {
-            abort(404);
-        }
+        Gate::authorize('user-can-control-task', $task);
         $task->delete();
 
         return redirect()->route('tasks.index');
     }
 
-    public function destroyOldTasks()
+    public function destroyOldTasks(): RedirectResponse
     {
         Task::query()
             ->where('user_id', Auth::id())
@@ -89,7 +88,7 @@ class TaskController extends Controller
         return redirect()->route('tasks.index');
     }
 
-    public function dueTasks(Request $request)
+    public function dueTasks(Request $request): View
     {
         $sort = $request->query('sort', 'due_date');
         $direction = $request->query('direction', 'desc');
@@ -115,22 +114,18 @@ class TaskController extends Controller
         ]);
     }
 
-    public function edit(Task $task)
+    public function edit(Task $task): View
     {
-        if ($task->user_id !== Auth::id()) {
-            abort(404);
-        }
+        Gate::authorize('user-can-control-task', $task);
 
         return view('tasks.edit', [
             'task' => $task,
         ]);
     }
 
-    public function update(TaskRequest $request, Task $task)
+    public function update(TaskRequest $request, Task $task): RedirectResponse
     {
-        if ($task->user_id !== Auth::id()) {
-            abort(404);
-        }
+        Gate::authorize('user-can-control-task', $task);
         $data = $request->validated();
         // update current data
         $task->update([
