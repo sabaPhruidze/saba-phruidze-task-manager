@@ -24,7 +24,7 @@ class AuthController extends Controller
         }
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home'));
+        return redirect()->intended(route('tasks.index'));
     }
     public function destroy(Request $request)
     {

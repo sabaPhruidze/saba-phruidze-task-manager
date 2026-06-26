@@ -7,7 +7,7 @@
         >
 
 <div class="relative h-[944px] w-[29rem]">
-    <div class="w-full absolute top-1/2 -translate-y-1/2">
+    <div class="w-full absolute top-1/2 -translate-y-1/2 ">
         <div class="flex w-full flex-row items-start justify-between">
             <div class="space-y-4">
                 <h1 class="{{ app()->getLocale() === 'ka' ? 'leading-[32px]' : 'leading-[16px]' }} text-[32px] font-bold text-[#2F363D]">
