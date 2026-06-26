@@ -13,8 +13,10 @@ return [
     |
     */
 
-    'failed' => 'These credentials do not match our records.',
-    'password' => 'The provided password is incorrect.',
-    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
-
+    'welcome_back' => 'Welcome back!',
+    'enter_details' => 'Please enter your details',
+    'email' => 'E-mail',
+    'password' => 'Password',
+    'password_placeholder' => 'Write your Password',
+    'login_in' => 'LOG IN'
 ];
