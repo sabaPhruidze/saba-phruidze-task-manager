@@ -29,10 +29,21 @@ return [
     'tasks_name' => 'Task name',
     'description' => 'Description',
     'created_at' => 'Created at',
-    'due_date'=>'Due Date',
+    'due_date' => 'Due Date',
     'actions' => 'Actions',
     'delete' => 'Delete',
     'edit' => 'Edit',
+    'edit_task' => 'EDIT TASK',
     'show' => 'Show',
-    'not_tasks'=>'There is no tasks added yet',
+    'not_tasks' => 'There is no tasks added yet',
+    'create_task' => 'CREATE TASK',
+    'task_name_eng' => 'Task name in English',
+    'task_name_geo' => 'Task name in Georgian',
+    'description_eng' => 'Description in English',
+    'description_geo' => 'Description in Georgian',
+    // for show (individual page)
+    'created_date' => 'Created date',
+    // edit
+    'back' => 'BACK',
+    'edit_changes' => 'EDIT CHANGES',
 ];

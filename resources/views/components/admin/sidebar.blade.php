@@ -1,4 +1,10 @@
-    <aside class="h-full w-[166px] bg-[#F6F8FA] rounded-[14px] flex flex-col items-center justify-between pt-6 pb-[35px]">
+    <aside 
+     @class([
+                        'h-full  bg-[#F6F8FA] rounded-[14px] flex flex-col items-center justify-between pt-6 pb-[35px]',
+                        'w-[166px]' => app()->getLocale() === 'en',
+                        'w-[220px]' => app()->getLocale() === 'ka',
+            ])
+    >        
      <div class="flex flex-col items-center">
          <img  src="{{ asset('images/auth/login-cover.png') }}"  alt="profile image" class="w-[64px] h-[64px] rounded-full">
         <div class="mt-[110px] space-y-[27px]">

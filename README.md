@@ -47,9 +47,9 @@ Before running project install:
 - DB_CONNECTION=mysql
 - DB_HOST=127.0.0.1
 - DB_PORT=3306
-- DB_DATABASE=saba_phruidze_task_manager
-- DB_USERNAME=root
-- DB_PASSWORD=
+- DB_DATABASE= your-db
+- DB_USERNAME=your-db-username
+- DB_PASSWORD=your-db-password
 
 - php artisan migrate
 - npm run build

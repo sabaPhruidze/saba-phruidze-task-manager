@@ -68,7 +68,7 @@
                                 {{__('auth.delete')}}
                             </button>
                         </form>
-                        <a href="#">{{__('auth.edit')}}</a>
+                        <a   href="{{route('tasks.edit',$task)}}">{{__('auth.edit')}}</a>
                         <a href="{{route('tasks.show',$task)}}">{{__('auth.show')}}</a>
                     </div>
                 </td>
