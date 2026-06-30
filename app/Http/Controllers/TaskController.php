@@ -125,7 +125,6 @@ class TaskController extends Controller
     {
         Gate::authorize('user-can-control-task', $task);
         $data = $request->validated();
-        // update current data
         $task->update([
             'name' => [
                 'en' => $data['task_name_eng'],

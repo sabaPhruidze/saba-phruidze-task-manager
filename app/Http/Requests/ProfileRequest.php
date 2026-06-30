@@ -23,7 +23,6 @@ class ProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // if password has to change than new and retype new password is necessary
             'current_password' => ['required_with:new_password,retype_new_password','current_password','nullable'],
             'new_password' => ['required_with:current_password,retype_new_password','min:4','nullable'],
             'retype_new_password' => ['required_with:current_password,new_password','same:new_password','nullable'],

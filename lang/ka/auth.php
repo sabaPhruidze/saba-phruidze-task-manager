@@ -32,7 +32,6 @@ return [
     'created_date' => 'შექმნის თარიღი',
     'back' => 'უკან',
     'edit_changes' => 'ცვლილებების შენახვა',
-    // profile
     'current_password' => 'არსებული პაროლი',
     'new_password' => 'ახალი პაროლი',
     'retype_new_password' => 'გაიმეორე ახალი პაროლი',
