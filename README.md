@@ -45,7 +45,7 @@ Before running project install:
 - copy .env.example .env (or just copy-paste .env.example and remove .example)
 - php artisan key:generate
 - php artisan storage:link
-- touch database/database.sqlite (in case of sqlite)
+
  **IN .ENV WRITE NEXT**
 - DB_CONNECTION=mysql/sqlite
 - DB_HOST=127.0.0.1
