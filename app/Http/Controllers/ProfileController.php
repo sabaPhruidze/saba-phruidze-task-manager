@@ -41,6 +41,7 @@ class ProfileController extends Controller
         if ($request->hasFile('upload_cover')) {
             $user->cover_photo = $request->file('upload_cover')->store('cover-photos', 'public');
         }
+
         $user->save();
 
         return redirect()->route('profile.edit');
