@@ -15,6 +15,7 @@ class Task extends Model
         'name',
         'description',
     ];
+
     protected $guarded = [
         'id',
     ];

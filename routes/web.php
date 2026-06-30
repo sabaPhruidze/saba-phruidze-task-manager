@@ -24,7 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
     Route::get('/tasks/due-tasks', [TaskController::class, 'dueTasks'])->name('tasks.due-tasks');
 
-    Route::view('/tasks/create','tasks.create')->name('tasks.create');
+    Route::view('/tasks/create', 'tasks.create')->name('tasks.create');
     Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
 
     Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
@@ -33,7 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
 
-    Route::get('/profile', [ProfileController::class,'edit'])->name('profile.edit');
-    Route::put('/profile', [ProfileController::class,'update'])->name('profile.update');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
 });

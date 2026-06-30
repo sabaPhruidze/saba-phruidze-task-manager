@@ -10,35 +10,26 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    public function edit(Request $request):View
+    public function edit(Request $request): View
     {
         return view('profile.edit', [
-            'user' => $request->user(), 
+            'user' => $request->user(),
         ]);
     }
-    public function update(ProfileRequest $request):RedirectResponse
+
+    public function update(ProfileRequest $request): RedirectResponse
     {
         $data = $request->validated();
         $user = $request->user();
 
-        if($request->input('delete_image') === 'profile') {
-            if($user->profile_photo) {
-                Storage::disk('public')->delete($user->profile_photo);
-            }
-
+        if ($request->input('delete_image') === 'profile' && $user->profile_photo) {
+            Storage::disk('public')->delete($user->profile_photo);
             $user->profile_photo = null;
-            $user->save();
-            return redirect()->route('profile.edit');
         }
-        if ($request->input('delete_image') === 'cover') {
-         if ($user->cover_photo) {
+
+        if ($request->input('delete_image') === 'cover' && $user->cover_photo) {
             Storage::disk('public')->delete($user->cover_photo);
-         }
-
-         $user->cover_photo = null;
-         $user->save();
-
-         return redirect()->route('profile.edit');
+            $user->cover_photo = null;
         }
         if ($request->filled('new_password')) {
             $user->password = $data['new_password'];
@@ -51,6 +42,7 @@ class ProfileController extends Controller
             $user->cover_photo = $request->file('upload_cover')->store('cover-photos', 'public');
         }
         $user->save();
+
         return redirect()->route('profile.edit');
     }
 }

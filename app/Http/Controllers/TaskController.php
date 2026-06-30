@@ -36,7 +36,6 @@ class TaskController extends Controller
         ]);
     }
 
-
     public function store(TaskRequest $request): RedirectResponse
     {
         $data = $request->validated();
@@ -87,15 +86,15 @@ class TaskController extends Controller
         $sort = $request->query('sort', 'due_date');
         $direction = $request->query('direction', 'desc');
 
-        $sort =match($request->query('sort')){
-            'created_at' =>$request->query('sort'),
+        $sort = match ($request->query('sort')) {
+            'created_at' => $request->query('sort'),
             'due_date' => $request->query('sort'),
-            default =>'desc',
+            default => 'desc',
         };
-        $direction=match($request->query('direction')){
+        $direction = match ($request->query('direction')) {
             'asc' => $request->query('direction'),
-            'desc' =>$request->query('direction'),
-            default =>'desc',
+            'desc' => $request->query('direction'),
+            default => 'desc',
         };
 
         $tasks = $request->user()
