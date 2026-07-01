@@ -10,7 +10,7 @@
 ])
 
 @php
-    $inputPadding = $label ? 'pt-[38.5px] pb-[15.5px]' : 'py-[27px]';
+    $inputPadding = $label ? 'pt-[38.5px] pb-[1rem]' : 'py-6.75';
     $borderColor = $errors->has($name) ? 'border border-[#E91818]' : 'focus:border focus:border-[#499AF9]';
     $isPassword = $type ==='password';
      $closedIconSource = $closedIcon ?? asset('images/auth/password-eye-closed.svg');
@@ -26,7 +26,7 @@
     @if ($label)
             <label
                 for="{{ $name }}"
-                class="absolute left-[24px] top-[15.5px] text-[12px] leading-[16px] text-[#2F363D]"
+                class="absolute left-[1.5rem] top-[1rem] text-3 leading-[1rem] text-[#2F363D]"
             >
                 {{ $label }}
             </label>
@@ -43,7 +43,7 @@
             placeholder="{{ $placeholder }}"
             value="{{ old($name,$value) }}"
           {{ $attributes->merge([
-    'class' => 'h-[78px] w-full rounded-[14px] bg-[#F6F8FA] px-[24px] ' . $inputPadding . ' text-sm text-[#2F363D] outline-none ' . $borderColor,
+    'class' => 'h-19.5 w-full rounded-lg bg-[#F6F8FA] px-6 ' . $inputPadding . ' text-sm text-[#2F363D] outline-none ' . $borderColor,
 ]) }}
         >
 
@@ -71,7 +71,7 @@
     </div>
 
     @error($name)
-        <p class="mt-2 text-sm text-[#E91818] leading-[16px]">
+        <p class="mt-2 text-sm text-[#E91818] leading-[1rem]">
             {{ $message }}
         </p>
     @enderror

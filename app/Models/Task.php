@@ -16,7 +16,6 @@ class Task extends Model
         'description',
     ];
 
-    // translatable
     protected $guarded = [
         'id',
     ];

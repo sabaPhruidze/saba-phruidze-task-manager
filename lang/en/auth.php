@@ -41,9 +41,15 @@ return [
     'task_name_geo' => 'Task name in Georgian',
     'description_eng' => 'Description in English',
     'description_geo' => 'Description in Georgian',
-    // for show (individual page)
     'created_date' => 'Created date',
-    // edit
     'back' => 'BACK',
     'edit_changes' => 'EDIT CHANGES',
+    'current_password' => 'Current Password',
+    'new_password' => 'New Password',
+    'retype_new_password' => 'Retype New Password',
+    'upload_profile' => 'Upload Profile Photo',
+    'upload_cover' => 'Upload Cover Photo',
+    'change' => 'Save Changes',
+    'change_password' => 'Change Password',
+    'change_photos' => 'Change Photos',
 ];

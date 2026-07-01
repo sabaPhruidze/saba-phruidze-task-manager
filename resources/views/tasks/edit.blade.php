@@ -1,22 +1,22 @@
 <x-layout>
     <x-admin.layout>
-        <section class="flex flex-col justify-center items-center pt-[63px]">
-            <div class="flex w-full pl-[173px] space-x-2">
-                <a href="{{ route('tasks.show', $task) }}" class="flex items-center gap-2 h-[24px]">
+        <section class="flex flex-col justify-center items-center pt-15.75">
+            <div class="flex w-full pl-43.25 space-x-2">
+                <a href="{{ route('tasks.show', $task) }}" class="flex items-center gap-2 h-6">
                     <img src="{{ asset('images/tasks/back.svg') }}" alt="back icon" class="h-6 w-6">
                     {{ __('auth.back') }}
                 </a>
                 <h1 @class([
-                    'mt-[31px] w-[346px] ml-[150px] mb-[16px] text-center text-[32px] font-bold text-[#2F363D]',
-                    'h-[37px] leading-[16px]' => app()->getLocale() === 'en',
-                    'h-[74px] leading-[38px]' => app()->getLocale() === 'ka',
+                    'mt-7.75 w-[21.625rem] ml-[9.375rem] mb-[1rem] text-center text-[2rem] font-bold text-[#2F363D]',
+                    'h-9.25 leading-[1rem]' => app()->getLocale() === 'en',
+                    'h-18.5 leading-9.5' => app()->getLocale() === 'ka',
                 ])>
                     {{ __('auth.edit_task') }}
                 </h1>
 
             </div>
-            <div class="w-[462px]">
-                <form method="POST" action="{{ route('tasks.update', $task) }}" class="space-y-[24px]">
+            <div class="w-[28.875rem]">
+                <form method="POST" action="{{ route('tasks.update', $task) }}" class="space-y-[1.5rem]">
                     @csrf
                     @method('PUT')
                     <x-form.input name="task_name_eng" placeholder="{{ __('auth.task_name_eng') }}"

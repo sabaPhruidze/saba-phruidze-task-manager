@@ -14,13 +14,13 @@
     ]);
 @endphp
 
-<div class="mt-[6px] w-full">
+<div class="mt-1.5 w-full">
     <table class="w-full table-fixed border-collapse">
         <thead>
-            <tr class="h-20 border-b border-[#E5E7EB] text-left text-[14px] text-black">
-                <th class="align-middle text-[18px] leading-[16px] font-normal">{{__('auth.tasks_name')}}</th>
-                <th class="align-middle text-[18px] leading-[16px] font-normal">{{__('auth.description')}}</th>
-                <th class="align-middle text-[18px] leading-[16px] font-normal">
+            <tr class="h-20 border-b border-[#E5E7EB] text-left text-3.5 text-black">
+                <th class="align-middle text-4.5 leading-[1rem] font-normal">{{__('auth.tasks_name')}}</th>
+                <th class="align-middle text-4.5 leading-[1rem] font-normal">{{__('auth.description')}}</th>
+                <th class="align-middle text-4.5 leading-[1rem] font-normal">
                     <a 
                       class="flex gap-2.5 font-normal"
                       href="{{$createdAtHref}}"  
@@ -29,13 +29,13 @@
                         <img src="{{asset('images/tasks/asc_desc.svg')}}" alt="asc desc icon" class="w-2.5 h-5">
                     </a>
                 </th>
-                <th class="align-middle text-[18px] leading-[16px]">
+                <th class="align-middle text-4.5 leading-[1rem]">
                      <a class="flex gap-2.5 font-normal" href="{{$dueDateHref}}">
                         <p>{{__('auth.due_date')}}</p>
                         <img src="{{asset('images/tasks/asc_desc.svg')}}" alt="asc desc icon" class="w-2.5 h-5">
                      </a>
                 </th>
-                <th class="align-middle text-[18px] leading-[16px] font-normal">{{__('auth.actions')}}</th>
+                <th class="align-middle text-[4.5] leading-[1rem] font-normal">{{__('auth.actions')}}</th>
             </tr>
         </thead>
         
@@ -75,7 +75,7 @@
              </tr>
             @empty
                 <tr>
-                     <td colspan="5" class="h-[280px] text-center align-middle text-[18px] text-[#6A737D]">
+                     <td colspan="5" class="h-70 text-center align-middle text-4.5 text-[#6A737D]">
                         {{__('auth.not_tasks')}}
                     </td>
                 </tr>
