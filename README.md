@@ -42,6 +42,7 @@ Before running project install:
 - run this code: composer install
 - npm install 
 - npm run build
+- composer install
 - copy .env.example .env (or just copy-paste .env.example and remove .example)
 - php artisan key:generate
 - php artisan storage:link
