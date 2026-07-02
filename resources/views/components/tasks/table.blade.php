@@ -60,11 +60,26 @@
 
                 <td class="py-6">
                     <div class="flex items-center gap-6 text-[#2F363D] underline">
-                        <form method="POST" action="{{ route('tasks.destroy', $task) }}">
+                        <form 
+                          method="POST" 
+                          action="{{ route('tasks.destroy', $task) }}"
+                          x-data="{isDeleting:false}"
+                          x-on:submit="
+                           if(isDeleting){
+                            $event.preventDefault();
+                            return;
+                            }
+                            isDeleting = true;
+                          "
+                          >
                             @csrf
                             @method('DELETE')
 
-                            <button type="submit" class="cursor-pointer underline">
+                            <button 
+                             type="submit" 
+                             class="cursor-pointer underline disabled:cursor-not-allowed disabled:opacity-40"
+                             x-bind:disabled="isDeleting"
+                            >
                                 {{__('auth.delete')}}
                             </button>
                         </form>

@@ -6,9 +6,13 @@
     'deleteImg',
 ])
 
-<div class="w-full">
+<div 
+ class="w-full"
+ x-data="{prevImage:null}"
+ >
     <div class="flex h-31 w-full items-center justify-between">
         <img
+            x-bind:src="prevImage || @js($image)"
             src="{{ $image }}"
             alt="{{ $name }}"
             class="h-31 w-31 rounded-lg object-cover"
@@ -18,6 +22,13 @@
             name="{{ $name }}"
             type="file"
             class="hidden"
+            accept="image/*"
+            x-on:change="
+                const img = $event.target.files[0];
+                if(img){
+                    prevImage = URL.createObjectURL(img);
+                }
+                    "
         >
         <label
             for="{{ $name }}"
