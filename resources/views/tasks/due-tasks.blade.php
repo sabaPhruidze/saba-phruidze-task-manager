@@ -17,7 +17,7 @@
                         </button>
                     </form>
 
-                    <a href="/tasks/create" class="bg-[#499AF9] px-[1.5rem] py-3.5 rounded-lg flex flex-row gap-3">
+                    <a href="{{ route('tasks.create') }}" class="bg-[#499AF9] px-[1.5rem] py-3.5 rounded-lg flex flex-row gap-3">
                         <img src="{{ asset('images/tasks/add_task.svg') }}" alt="add button" class="w-6 h-6">
                         <p class="text-white font-bold ">{{ __('auth.add_task') }}</p>
                     </a>

@@ -89,7 +89,7 @@ class TaskController extends Controller
         $sort = match ($request->query('sort')) {
             'created_at' => $request->query('sort'),
             'due_date' => $request->query('sort'),
-            default => 'desc',
+            default => 'due_date',
         };
         $direction = match ($request->query('direction')) {
             'asc' => $request->query('direction'),
