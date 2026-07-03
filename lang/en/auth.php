@@ -52,4 +52,5 @@ return [
     'change' => 'Save Changes',
     'change_password' => 'Change Password',
     'change_photos' => 'Change Photos',
+    'profile_change_notification' => 'has successfully changed',
 ];

@@ -44,6 +44,8 @@ class ProfileController extends Controller
 
         $user->save();
 
-        return redirect()->route('profile.edit');
+        return redirect()
+            ->route('profile.edit')
+            ->with('successs', __('auth.profile_change_notification'));
     }
 }

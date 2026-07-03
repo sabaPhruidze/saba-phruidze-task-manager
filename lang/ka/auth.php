@@ -40,4 +40,5 @@ return [
     'change' => 'ცვლილებების შენახვა',
     'change_password' => 'პაროლის შეცვლა',
     'change_photos' => 'ფოტოების შეცვლა',
+    'profile_change_notification' => 'წარმატებით შეიცვალა',
 ];
