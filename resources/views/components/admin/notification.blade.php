@@ -2,7 +2,7 @@
 
 <div>
     <div>
-        <img src="{{asset('images/auth/smile.svg')}}" alt="smile symbol" class="w-10 h-10">
+        <img src="{{asset('images/auth/smile.png')}}" alt="smile symbol" class="w-10 h-10">
         <p>
             {{$message}}
         </p>
