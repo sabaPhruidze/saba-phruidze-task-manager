@@ -36,4 +36,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Task::class);
     }
+
+    public function profileImageUrl(): string
+    {
+        return $this->profile_photo
+            ? asset('storage/'.$this->profile_photo)
+            : asset('images/profile/profile_upload.png');
+    }
 }

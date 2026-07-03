@@ -4,7 +4,11 @@
         'w-55' => app()->getLocale() === 'ka',
     ])>
         <div class="flex flex-col items-center">
-            <img src="{{ asset('images/auth/login-cover.png') }}" alt="profile image" class="w-16 h-16 rounded-full">
+            <img
+             src="{{auth()->user()->profileImageUrl()}}" 
+             alt="profile image"
+             class="w-16 h-16 rounded-full object-cover"
+            >
             <div class="mt-27.5 space-y-6.75">
                 <div class="flex items-center flex-row w-full h-[2rem] space-x-2">
                     <img class="w-8 h-8" src="{{ asset('images/tasks/my_task.png') }}" alt="my task icon">
