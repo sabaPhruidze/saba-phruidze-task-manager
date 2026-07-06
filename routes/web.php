@@ -12,7 +12,7 @@ Route::get('/language/{locale}', [LanguageController::class, 'update'])
     ->name('language.update');
 
 Route::middleware('guest')->group(function () {
-    Route::view('/login', 'auth.login')->name('login');
+    Route::get('login', [AuthController::class, 'create'])->name('login');
     Route::post('/login', [AuthController::class, 'store'])->name('login.store');
 });
 

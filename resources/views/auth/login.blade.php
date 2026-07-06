@@ -1,7 +1,7 @@
 <x-layout>
     <div class="flex h-[59rem] w-[90rem] flex-row items-center gap-25">
         <img
-            src="{{ asset('images/auth/login-cover.png') }}"
+            src="{{ $coverImage }}"
             alt="login cover"
             class="h-full w-[43.75rem] rounded rounded-l-lg object-cover"
         >

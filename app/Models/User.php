@@ -43,4 +43,11 @@ class User extends Authenticatable
             ? asset('storage/'.$this->profile_photo)
             : asset('images/profile/profile_upload.png');
     }
+
+    public function coverImageUrl(): string
+    {
+        return $this->cover_photo
+                 ? asset('storage/'.$this->cover_photo)
+                 : asset('images/auth/login-cover.png');
+    }
 }
